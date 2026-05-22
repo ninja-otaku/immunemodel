@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "immunemodel"
+version = "0.1.0"
+description = "Vaccine immunogenicity scoring and antibody titer kinetics modeling"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "pydantic>=2.0"]
+
+[project.optional-dependencies]
+full = ["pandas>=2.0", "matplotlib>=3.8"]
+dev = ["pytest>=8.0", "pytest-cov", "ruff>=0.4", "mypy>=1.9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=immunemodel --cov-report=term-missing --cov-fail-under=80"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP"]
+
+[tool.mypy]
+ignore_missing_imports = true
+disallow_untyped_defs = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
